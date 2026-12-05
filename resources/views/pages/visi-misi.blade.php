@@ -106,11 +106,9 @@
                 <div class="tk-intro" style="margin-bottom:56px;">
                     <div data-aos="fade-right" data-aos-duration="800">
                         <span class="tk-eyebrow">Arah Gerak</span>
-                        <h2 class="tk-title">Visi dan Misi untuk Sistem Informasi yang Lebih Maju</h2>
+                        <h2 class="tk-title">Visi dan Misi Sistem Informasi</h2>
                         <p class="tk-desc">
-                            Halaman ini memuat visi dan misi HIMASIF sebagai pedoman dalam menjalankan organisasi,
-                            menyusun program kerja, dan mengukur dampaknya bagi mahasiswa Sistem Informasi UIKA.
-                        </p>
+                            Menjadikan Himpunan Mahasiswa Sistem Informasi sebagai ruang untuk berekspresi, berinovasi serta menciptakan lingkungan yang solidaritas, dinamis dan inklusif
                     </div>
                     <div class="tk-intro__media" data-aos="fade-left" data-aos-duration="800">
                         <img src="{{ img_asset('hero_slide/bg-hero-2.webp') }}" alt="Pengurus HIMASIF" loading="lazy">
