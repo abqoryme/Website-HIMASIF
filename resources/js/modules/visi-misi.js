@@ -46,11 +46,16 @@ function heroWords() {
     });
 }
 
+// Pita berjalan digerakkan lewat JavaScript
 function marquee() {
     $$('.tk-marquee__track').forEach((track) => {
-        track.innerHTML += track.innerHTML;
-        track.lastElementChild && $$('.tk-marquee__item', track).slice(track.children.length / 2)
-            .forEach((item) => item.setAttribute('aria-hidden', 'true'));
+        track.innerHTML = track.innerHTML.repeat(4);
+        const jalan = track.animate(
+            [{ transform: 'translateX(0)' }, { transform: 'translateX(-50%)' }],
+            { duration: 56000, iterations: Infinity, easing: 'linear' }
+        );
+        track.addEventListener('mouseenter', () => jalan.pause());
+        track.addEventListener('mouseleave', () => jalan.play());
     });
 }
 
