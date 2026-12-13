@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\StrukturController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SitemapController;
 
 Route::view('/', 'home')->name('home');
 
 // Halaman yang sudah dimigrasikan (punya route/controller sendiri).
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 Route::get(config('site.pages.struktur.uri'), [StrukturController::class, 'index'])->name('pages.struktur');
 Route::view(config('site.pages.logo.uri'), 'pages.logo')->name('pages.logo');
 Route::view(config('site.pages.sejarah.uri'), 'pages.sejarah')->name('pages.sejarah');
