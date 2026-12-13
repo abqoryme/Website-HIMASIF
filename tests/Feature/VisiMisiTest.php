@@ -18,6 +18,6 @@ class VisiMisiTest extends TestCase
         $this->get(route('pages.visi-misi'))
             ->assertOk()
             ->assertSee('VISI')
-            ->assertSeeText('Lima Langkah Membangun Generasi Sistem Informasi');
+            ->assertSeeText('Visi dan Misi Sistem Informasi');
     }
 }
