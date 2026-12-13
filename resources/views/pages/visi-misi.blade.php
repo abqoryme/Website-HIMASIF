@@ -12,12 +12,10 @@
         $nilaiList = ['SISTEMATIS', 'EFISIENSI', 'KOLABORATIF', 'INOVATIF', 'REFORMASI', 'AKTIF', 'BERDAMPAK'];
     @endphp
 
-       <div class="tk-page tk-vm">
+    <div class="tk-page tk-vm">
         {{-- HERO --}}
         <section class="tk-hero tk-hero--image">
-            <div class="tk-hero__bg">
-                <img src="{{ img_asset('hero_slide/bg-hero-1.webp') }}" alt="HIMASIF UIKA">
-            </div>
+
             <span class="tk-spark" style="top:24%; left:10%;">&#10022;</span>
             <span class="tk-spark" style="top:18%; right:12%;">&#10022;</span>
             <div class="tk-glow" style="top:35%; left:20%;"></div>
