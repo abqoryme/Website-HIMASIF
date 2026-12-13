@@ -1,9 +1,7 @@
 /* =========================================================
-   HALAMAN GALERI HIMASIF — Layout sesuai Desain Ori + Foto
-   Dipakai bersama resources/css/tentang-kami.css
+   HERO
    ========================================================= */
 
-/* ---- HERO 2 KOLOM ---- */
 .tk-gl-hero__grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -21,31 +19,80 @@
 
 @media (min-width: 992px) {
     .tk-gl-hero__grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 64px;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 72px;
     }
+
     .tk-gl-hero__copy {
         text-align: left;
     }
+
     .tk-gl-hero__copy .tk-eyebrow {
         justify-content: flex-start;
     }
+
     .tk-gl-hero__copy .tk-desc {
         margin-left: 0;
         margin-right: 0;
     }
+
     .tk-gl-hero__copy .tk-btn-row {
+        justify-content: flex-start;
+    }
+
+    .tk-gl-stats {
         justify-content: flex-start;
     }
 }
 
-/* Tumpukan Bingkai Foto Miring di Kanan Hero */
+/* Statistik kecil di bawah tombol */
+.tk-gl-stats {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(214, 194, 106, 0.22);
+}
+
+.tk-gl-stats__item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.tk-gl-stats__num {
+    font-family: var(--tk-font-head);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--tk-gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.tk-gl-stats__label {
+    font-size: 13px;
+    color: rgba(240, 237, 219, 0.72);
+}
+
+/* =========================================================
+   TUMPUKAN FOTO HERO
+   ========================================================= */
+
 .tk-gl-stack {
+    --mx: 0;
+    --my: 0;
     position: relative;
     width: 100%;
-    max-width: 380px;
+    max-width: 400px;
     aspect-ratio: 4 / 3;
     margin: 0 auto;
+    animation: tkGlFloat 7s ease-in-out infinite;
+}
+
+@keyframes tkGlFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
 }
 
 .tk-gl-stack__card {
@@ -54,49 +101,47 @@
     border-radius: 18px;
     border: 1.5px solid rgba(214, 194, 106, 0.45);
     background: rgba(8, 22, 64, 0.55);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
     overflow: hidden;
-    transition: transform 0.5s var(--tk-ease-out);
+    transition: transform 0.45s var(--tk-ease-out), border-color 0.3s;
 }
 
 .tk-gl-stack__img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
 
 .tk-gl-stack__card--back {
-    transform: rotate(-8deg) translate(-12px, 6px);
+    transform: rotate(-8deg) translate(calc(-12px + var(--mx) * -10px), calc(6px + var(--my) * -6px));
     border-color: rgba(214, 194, 106, 0.25);
 }
 
 .tk-gl-stack__card--mid {
-    transform: rotate(6deg) translate(10px, -6px);
+    transform: rotate(6deg) translate(calc(10px + var(--mx) * 14px), calc(-6px + var(--my) * 8px));
     border-color: rgba(214, 194, 106, 0.38);
 }
 
 .tk-gl-stack__card--front {
-    transform: rotate(-1.5deg);
+    transform: rotate(-1.5deg) translate(calc(var(--mx) * 6px), calc(var(--my) * 4px));
     border-color: var(--tk-gold);
-    background: linear-gradient(145deg, rgba(12, 32, 86, 0.78), rgba(4, 15, 52, 0.92));
 }
 
 .tk-gl-stack__card--front::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(1, 8, 45, 0.45), transparent 55%);
+    background: linear-gradient(to top, rgba(1, 8, 45, 0.5), transparent 55%);
     pointer-events: none;
 }
 
 .tk-gl-stack:hover .tk-gl-stack__card--back {
-    transform: rotate(-12deg) translate(-18px, 10px);
+    transform: rotate(-13deg) translate(-26px, 12px);
 }
 
 .tk-gl-stack:hover .tk-gl-stack__card--mid {
-    transform: rotate(10deg) translate(16px, -10px);
+    transform: rotate(11deg) translate(24px, -12px);
 }
 
 .tk-gl-stack__badge {
@@ -114,7 +159,10 @@
     box-shadow: 0 6px 18px rgba(214, 194, 106, 0.35);
 }
 
-/* ---- FILTER TAB PILL ---- */
+/* =========================================================
+   FILTER
+   ========================================================= */
+
 .tk-gl-filter {
     position: relative;
     display: inline-flex;
@@ -124,8 +172,9 @@
     padding: 6px;
     border-radius: 9999px;
     border: 1px solid var(--tk-border);
-    background: rgba(4, 17, 58, 0.7);
-    margin: 0 auto 40px;
+    background: rgba(4, 17, 58, 0.72);
+    backdrop-filter: blur(10px);
+    margin: 0 auto 44px;
 }
 
 .tk-filter__pill {
@@ -135,6 +184,7 @@
     height: calc(100% - 12px);
     border-radius: 9999px;
     background: var(--tk-gold);
+    box-shadow: 0 4px 16px rgba(214, 194, 106, 0.3);
     transition: transform 0.35s var(--tk-ease-out), width 0.35s var(--tk-ease-out);
     pointer-events: none;
     z-index: 0;
@@ -143,7 +193,10 @@
 .tk-filter__btn {
     position: relative;
     z-index: 1;
-    padding: 8px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
     border-radius: 9999px;
     border: none;
     background: transparent;
@@ -155,12 +208,36 @@
     transition: color 0.3s ease;
 }
 
+.tk-filter__btn:focus-visible {
+    outline: 2px solid var(--tk-gold);
+    outline-offset: 2px;
+}
+
 .tk-filter__btn.is-active {
     color: #01082D;
     font-weight: 700;
 }
 
-/* ---- GRID BENTO / MASONRY 4 KOLOM ---- */
+.tk-filter__count {
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    background: rgba(240, 237, 219, 0.12);
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    transition: background 0.3s;
+}
+
+.tk-filter__btn.is-active .tk-filter__count {
+    background: rgba(1, 8, 45, 0.14);
+}
+
+/* =========================================================
+   GRID BENTO
+   ========================================================= */
+
 .tk-gallery {
     display: grid;
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -177,22 +254,35 @@
 @media (min-width: 992px) {
     .tk-gallery {
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-auto-rows: 175px;
+        grid-auto-rows: 190px;
+        gap: 20px;
     }
+
     .tk-gallery__item--wide {
         grid-column: span 2;
     }
+
     .tk-gallery__item--tall {
         grid-row: span 2;
     }
 }
 
+/* =========================================================
+   KARTU GALERI
+   ========================================================= */
+
 .tk-gallery__item {
+    --rx: 0deg;
+    --ry: 0deg;
+    --ty: 0px;
+    --gx: 50%;
+    --gy: 50%;
     position: relative;
-    min-height: 175px;
-    border-radius: 16px;
-    border: 1px solid rgba(214, 194, 106, 0.35);
-    background: linear-gradient(160deg, rgba(10, 29, 82, 0.72), rgba(4, 14, 48, 0.88));
+    isolation: isolate;
+    min-height: 190px;
+    border-radius: 18px;
+    border: 1px solid rgba(214, 194, 106, 0.32);
+    background: linear-gradient(160deg, rgba(10, 29, 82, 0.72), rgba(4, 14, 48, 0.9));
     overflow: hidden;
     cursor: pointer;
     display: flex;
@@ -200,13 +290,24 @@
     justify-content: center;
     text-align: center;
     padding: 24px 18px;
-    transition: transform 0.35s var(--tk-ease-out), border-color 0.3s, box-shadow 0.3s, opacity 0.35s;
+    transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+    transition:
+        transform 0.25s var(--tk-ease-out),
+        border-color 0.3s,
+        box-shadow 0.3s,
+        opacity 0.35s;
 }
 
-.tk-gallery__item:hover {
-    transform: translateY(-4px);
+.tk-gallery__item:hover,
+.tk-gallery__item:focus-visible {
+    --ty: -4px;
     border-color: var(--tk-gold);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.42);
+}
+
+.tk-gallery__item:focus-visible {
+    outline: 2px solid var(--tk-gold);
+    outline-offset: 3px;
 }
 
 .tk-gallery__item.is-hidden {
@@ -218,48 +319,99 @@
     transform: scale(0.95);
 }
 
+/* backwards (bukan both) supaya efek miring tidak tertimpa setelah animasi selesai */
 .tk-gallery__item.is-entering {
-    animation: tkGlFadeIn 0.45s var(--tk-ease-out) both;
+    animation: tkGlFadeIn 0.5s var(--tk-ease-out) backwards;
 }
 
 @keyframes tkGlFadeIn {
-    from { opacity: 0; transform: translateY(14px); }
-    to { opacity: 1; transform: none; }
+    from {
+        opacity: 0;
+        transform: perspective(900px) translateY(18px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: perspective(900px) translateY(0) scale(1);
+    }
 }
 
-/* Foto Asli di Kartu Bento */
+/* Skeleton saat foto belum selesai dimuat */
+.tk-gallery__item:not(.tk-gallery__item--placeholder):not(.is-loaded)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        100deg,
+        rgba(214, 194, 106, 0) 20%,
+        rgba(214, 194, 106, 0.14) 50%,
+        rgba(214, 194, 106, 0) 80%
+    );
+    background-size: 220% 100%;
+    animation: tkGlShimmer 1.4s linear infinite;
+}
+
+@keyframes tkGlShimmer {
+    from { background-position: 120% 0; }
+    to { background-position: -120% 0; }
+}
+
+/* Foto */
 .tk-gallery__photo {
+    display: block;
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: 1;
-    transition: transform 0.6s var(--tk-ease-out);
+    object-position: center;
+    z-index: 0;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.6s ease, transform 0.7s var(--tk-ease-out);
+    pointer-events: none;
+}
+
+.tk-gallery__item.is-loaded .tk-gallery__photo {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .tk-gallery__item--placeholder .tk-gallery__photo {
     display: none;
 }
 
-/* Jika foto asli sudah diisi: teks turun ke bawah kartu & ikon placeholder disembunyikan */
-.tk-gallery__item:not(.tk-gallery__item--placeholder) {
-    align-items: flex-end;
-    justify-content: flex-start;
-    text-align: left;
-    padding: 18px 20px;
-}
-
+/* Gradient di atas foto agar teks terbaca */
 .tk-gallery__item:not(.tk-gallery__item--placeholder)::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(1, 8, 45, 0.9) 10%, rgba(1, 8, 45, 0.25) 65%, transparent);
+    background:
+        radial-gradient(
+            circle at var(--gx) var(--gy),
+            rgba(240, 237, 219, 0.14),
+            transparent 45%
+        ),
+        linear-gradient(
+            to top,
+            rgba(1, 8, 45, 0.94) 4%,
+            rgba(1, 8, 45, 0.4) 50%,
+            rgba(1, 8, 45, 0.04) 100%
+        );
     z-index: 1;
+    pointer-events: none;
+}
+
+.tk-gallery__item:not(.tk-gallery__item--placeholder) {
+    align-items: flex-end;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 20px 22px;
 }
 
 .tk-gallery__item:not(.tk-gallery__item--placeholder):hover .tk-gallery__photo {
-    transform: scale(1.06);
+    transform: scale(1.07);
 }
 
 .tk-gallery__item:not(.tk-gallery__item--placeholder) .tk-gallery__center {
@@ -270,20 +422,53 @@
     display: none;
 }
 
-/* Konten Kartu */
+/* Isi kartu */
 .tk-gallery__center {
     position: relative;
     z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
+    max-width: 100%;
+}
+
+.tk-gallery__center h3 {
+    margin: 0;
+    font-family: var(--tk-font-head);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--tk-cream);
+}
+
+.tk-gallery__center p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: rgba(240, 237, 219, 0.78);
+}
+
+/* Di perangkat dengan kursor, keterangan muncul saat disorot */
+@media (hover: hover) and (pointer: fine) {
+    .tk-gallery__item:not(.tk-gallery__item--placeholder) .tk-gallery__center p {
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: max-height 0.4s var(--tk-ease-out), opacity 0.3s ease;
+    }
+
+    .tk-gallery__item:not(.tk-gallery__item--placeholder):hover .tk-gallery__center p,
+    .tk-gallery__item:not(.tk-gallery__item--placeholder):focus-visible .tk-gallery__center p {
+        max-height: 60px;
+        opacity: 1;
+    }
 }
 
 .tk-gallery__icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
     background: rgba(214, 194, 106, 0.14);
     border: 1px solid rgba(214, 194, 106, 0.45);
     color: var(--tk-gold);
@@ -293,24 +478,73 @@
     font-size: 14px;
 }
 
-.tk-gallery__center h3 {
-    margin: 0;
-    font-family: var(--tk-font-head);
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--tk-cream);
-}
-
-.tk-gallery__center p {
-    margin: 0;
-    font-size: 11.5px;
-    color: rgba(240, 237, 219, 0.72);
-}
-
+/* Label kategori di pojok kiri atas */
 .tk-gallery__chip {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(1, 8, 45, 0.6);
+    border: 1px solid rgba(214, 194, 106, 0.4);
+    backdrop-filter: blur(6px);
+    color: var(--tk-gold);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.tk-gallery__item--placeholder .tk-gallery__chip {
     display: none;
 }
 
+/* Ikon "perbesar" di pojok kanan atas */
+.tk-gallery__open {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--tk-gold);
+    color: #01082D;
+    font-size: 13px;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: opacity 0.3s ease, transform 0.35s var(--tk-ease-out);
+}
+
+.tk-gallery__item:hover .tk-gallery__open,
+.tk-gallery__item:focus-visible .tk-gallery__open {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.tk-gallery__item--placeholder .tk-gallery__open {
+    display: none;
+}
+
+@media (hover: none) {
+    .tk-gallery__open {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Foto gagal dimuat: tampilkan kartu tanpa foto */
+.tk-gallery__item.is-error .tk-gallery__photo {
+    opacity: 0;
+}
+
+.tk-gallery__item.is-error:not(.tk-gallery__item--placeholder) .tk-gallery__icon {
+    display: inline-flex;
+}
+
+/* Kosong */
 .tk-gallery__empty {
     display: none;
     text-align: center;
@@ -323,7 +557,10 @@
     display: block;
 }
 
-/* ---- LIGHTBOX MODAL ---- */
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+
 body.tk-no-scroll {
     overflow: hidden;
 }
@@ -332,14 +569,14 @@ body.tk-no-scroll {
     position: fixed;
     inset: 0;
     z-index: 999999;
-    background: rgba(1, 8, 45, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(1, 8, 45, 0.96);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
     opacity: 0;
     visibility: hidden;
+    overflow: clip;
     transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
@@ -348,56 +585,550 @@ body.tk-no-scroll {
     visibility: visible;
 }
 
-.tk-lightbox__box {
-    max-width: 780px;
-    width: 100%;
-    text-align: center;
+/* Warna latar mengikuti foto yang sedang dibuka */
+.tk-lightbox__bg {
+    position: absolute;
+    inset: -60px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(70px) saturate(1.4);
+    opacity: 0.38;
+    transition: background-image 0.4s ease;
+    pointer-events: none;
 }
 
-.tk-lightbox__img {
-    max-height: 68vh;
+.tk-lightbox__box {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    width: 100%;
+    max-height: 94vh;
+    text-align: center;
+    transform: translateY(14px) scale(0.98);
+    transition: transform 0.4s var(--tk-ease-out);
+}
+
+.tk-lightbox.is-open .tk-lightbox__box {
+    transform: none;
+}
+
+.tk-lightbox__image-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     max-width: 100%;
-    margin: 0 auto 16px;
-    border-radius: 14px;
+    margin: 0 auto;
+    cursor: zoom-in;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.tk-lightbox__image-link.is-disabled {
+    cursor: default;
+}
+
+.tk-lightbox__image-link .tk-lightbox__img {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 16px;
     border: 1px solid var(--tk-border);
-    transition: opacity 0.2s ease;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    opacity: 1;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+}
+
+.tk-lightbox__image-link:not(.is-disabled):hover .tk-lightbox__img {
+    transform: scale(1.012);
 }
 
 .tk-lightbox__img.is-swapping {
-    opacity: 0.3;
+    opacity: 0;
+}
+
+/* Keterangan */
+.tk-lightbox__cap {
+    margin-top: 18px;
 }
 
 .tk-lightbox__cap h3 {
     margin: 0 0 4px;
     font-family: var(--tk-font-head);
-    font-size: 19px;
+    font-size: 20px;
     color: var(--tk-cream);
 }
 
 .tk-lightbox__cap span {
     font-size: 13px;
+    font-weight: 600;
     color: var(--tk-gold);
 }
 
-.tk-lightbox__count {
-    margin-top: 8px;
-    font-size: 12px;
-    opacity: 0.7;
+.tk-lightbox__desc {
+    max-width: 560px;
+    margin: 6px auto 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(240, 237, 219, 0.75);
 }
 
+.tk-lightbox__desc:empty {
+    display: none;
+}
+
+/* Aksi */
+.tk-lightbox__actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+.tk-lightbox__drive {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    border-radius: 9999px;
+    background: var(--tk-gold);
+    color: #01082D;
+    font-family: var(--tk-font-head);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.25s var(--tk-ease-out), box-shadow 0.25s;
+}
+
+.tk-lightbox__drive:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(214, 194, 106, 0.35);
+}
+
+.tk-lightbox__drive:focus-visible {
+    outline: 2px solid var(--tk-cream);
+    outline-offset: 3px;
+}
+
+.tk-lightbox__drive.is-disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.tk-lightbox__count {
+    font-size: 13px;
+    color: rgba(240, 237, 219, 0.7);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Strip thumbnail */
+.tk-lightbox__thumbs {
+    display: flex;
+    justify-content: safe center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 4px 2px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.tk-lightbox__thumbs::-webkit-scrollbar {
+    display: none;
+}
+
+.tk-lightbox__thumbs[hidden] {
+    display: none;
+}
+
+.tk-lightbox__thumb {
+    flex: 0 0 auto;
+    width: 64px;
+    height: 46px;
+    padding: 0;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: rgba(4, 17, 58, 0.8);
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.25s, border-color 0.25s, transform 0.25s var(--tk-ease-out);
+}
+
+.tk-lightbox__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tk-lightbox__thumb:hover {
+    opacity: 0.85;
+}
+
+.tk-lightbox__thumb.is-active {
+    opacity: 1;
+    border-color: var(--tk-gold);
+    transform: translateY(-2px);
+}
+
+.tk-lightbox__thumb:focus-visible {
+    outline: 2px solid var(--tk-gold);
+    outline-offset: 2px;
+}
+
+/* Tombol navigasi */
 .tk-lightbox__close,
 .tk-lightbox__prev,
 .tk-lightbox__next {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(214, 194, 106, 0.45);
+    background: rgba(4, 17, 58, 0.7);
+    backdrop-filter: blur(8px);
+    color: var(--tk-cream);
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, transform 0.25s var(--tk-ease-out);
 }
 
-.tk-lightbox__close { top: 20px; right: 20px; }
-.tk-lightbox__prev { left: 20px; top: 50%; transform: translateY(-50%); }
-.tk-lightbox__next { right: 20px; top: 50%; transform: translateY(-50%); }
+.tk-lightbox__close:hover,
+.tk-lightbox__prev:hover,
+.tk-lightbox__next:hover {
+    background: var(--tk-gold);
+    color: #01082D;
+}
+
+.tk-lightbox__close:focus-visible,
+.tk-lightbox__prev:focus-visible,
+.tk-lightbox__next:focus-visible {
+    outline: 2px solid var(--tk-gold);
+    outline-offset: 3px;
+}
+
+.tk-lightbox__prev[hidden],
+.tk-lightbox__next[hidden] {
+    display: none;
+}
+
+.tk-lightbox__close {
+    top: 20px;
+    right: 20px;
+}
+
+.tk-lightbox__prev {
+    left: 20px;
+    top: 42%;
+    transform: translateY(-50%);
+}
+
+.tk-lightbox__next {
+    right: 20px;
+    top: 42%;
+    transform: translateY(-50%);
+}
+
+.tk-lightbox__prev:hover {
+    transform: translateY(-50%) translateX(-3px);
+}
+
+.tk-lightbox__next:hover {
+    transform: translateY(-50%) translateX(3px);
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
 
 @media (max-width: 640px) {
-    .tk-gl-filter { border-radius: 16px; }
-    .tk-filter__pill { display: none; }
-    .tk-filter__btn.is-active { background: var(--tk-gold); }
+    .tk-gl-stats {
+        gap: 24px;
+    }
+
+    .tk-gl-stats__num {
+        font-size: 26px;
+    }
+
+    .tk-gl-filter {
+        border-radius: 18px;
+    }
+
+    .tk-filter__pill {
+        display: none;
+    }
+
+    .tk-filter__btn.is-active {
+        background: var(--tk-gold);
+    }
+
+    .tk-gallery {
+        gap: 14px;
+        grid-auto-rows: auto;
+    }
+
+    .tk-gallery__item {
+        min-height: 240px;
+    }
+
+    .tk-gallery__item--wide,
+    .tk-gallery__item--tall {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .tk-lightbox {
+        padding: 16px;
+    }
+
+    .tk-lightbox__image-link .tk-lightbox__img {
+        max-height: 52vh;
+    }
+
+    .tk-lightbox__close {
+        top: 12px;
+        right: 12px;
+    }
+
+    .tk-lightbox__prev {
+        left: 8px;
+        top: 34%;
+    }
+
+    .tk-lightbox__next {
+        right: 8px;
+        top: 34%;
+    }
+
+    .tk-lightbox__prev,
+    .tk-lightbox__next {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tk-lightbox__thumb {
+        width: 54px;
+        height: 40px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tk-gl-stack,
+    .tk-gallery__item,
+    .tk-gallery__item::before,
+    .tk-gallery__photo,
+    .tk-gallery__open,
+    .tk-lightbox,
+    .tk-lightbox__box,
+    .tk-lightbox__img,
+    .tk-gl-stack__card {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .tk-gallery__item {
+        transform: none !important;
+    }
+}
+
+
+/* =========================================================
+   BINGKAI FOTO LIGHTBOX TETAP (tidak berubah ukuran antar foto)
+   ========================================================= */
+
+.tk-lightbox__box {
+    width: min(920px, 100%);
+}
+
+.tk-lightbox__image-link {
+    width: 100%;
+    height: min(60vh, 560px);
+    background: rgba(1, 8, 45, 0.55);
+    border: 1px solid var(--tk-border);
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+.tk-lightbox__image-link .tk-lightbox__img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.tk-lightbox__thumbs {
+    position: relative;
+    overscroll-behavior: contain;
+}
+
+.tk-lightbox__cap {
+    min-height: 92px;
+}
+
+@media (max-width: 640px) {
+    .tk-lightbox__image-link {
+        height: min(52vh, 440px);
+    }
+
+    .tk-lightbox__cap {
+        min-height: 84px;
+    }
+}
+
+
+/* =========================================================
+   LIGHTBOX: POSISI BINGKAI TIDAK BERGESER ANTAR FOTO
+   ========================================================= */
+
+.tk-lightbox__cap {
+    height: 124px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.tk-lightbox__cap h3,
+.tk-lightbox__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.tk-lightbox__cap h3 {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.tk-lightbox__desc {
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.tk-lightbox__cap span {
+    display: block;
+}
+
+@media (max-width: 640px) {
+    .tk-lightbox {
+        align-items: flex-start;
+        padding-top: 68px;
+    }
+
+    .tk-lightbox__image-link {
+        height: min(46vh, 400px);
+    }
+
+    .tk-lightbox__cap {
+        height: 112px;
+        margin-top: 14px;
+    }
+
+    .tk-lightbox__cap h3 {
+        font-size: 17px;
+    }
+
+    .tk-lightbox__desc {
+        font-size: 12.5px;
+    }
+}
+
+
+/* =========================================================
+   FILTER: satu baris, bisa digeser ke samping
+   ========================================================= */
+
+.tk-gl-filter {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: max-content;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-radius: 9999px;
+}
+
+.tk-gl-filter::-webkit-scrollbar {
+    display: none;
+}
+
+.tk-filter__btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.tk-filter__btn:focus-visible {
+    outline-offset: -3px;
+}
+
+/* Bayangan di tepi sebagai tanda masih ada tab di sisi itu */
+.tk-gl-filter.has-right {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 40px), transparent);
+}
+
+.tk-gl-filter.has-left {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px);
+    mask-image: linear-gradient(90deg, transparent, #000 40px);
+}
+
+.tk-gl-filter.has-left.has-right {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+/* Di HP tetap pakai pill emas yang bergeser (menggantikan aturan lama) */
+@media (max-width: 640px) {
+    .tk-gl-filter {
+        border-radius: 9999px;
+    }
+
+    .tk-filter__pill {
+        display: block;
+    }
+
+    .tk-filter__btn.is-active {
+        background: transparent;
+    }
+}
+
+
+/* =========================================================
+   FOTO KARTU: selalu terlihat, tidak bisa ditimpa CSS global
+   ========================================================= */
+
+.tk-gallery .tk-gallery__item > img.tk-gallery__photo {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 0 !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.tk-gallery .tk-gallery__item--placeholder > img.tk-gallery__photo {
+    display: none !important;
 }

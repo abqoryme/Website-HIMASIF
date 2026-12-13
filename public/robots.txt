@@ -1,2 +1,5 @@
 User-agent: *
 Disallow:
+
+# Ganti dengan domain produksi kamu saat deploy.
+Sitemap: https://GANTI-DOMAIN-KAMU.id/sitemap.xml

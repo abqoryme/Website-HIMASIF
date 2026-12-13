@@ -1,7 +1,18 @@
 @props([
     'title' => config('site.name').' ー '.config('site.full_name'),
     'description' => config('site.description'),
+    'image' => config('site.og_image', 'hero_slide/bg-hero-1.webp'),
+    'type' => 'website',
+    'canonical' => null,
+    'noindex' => false,
 ])
+
+@php
+    // Canonical: URL saat ini tanpa query string (mis. ?periode=... di halaman struktur tidak membuat duplikat).
+    $canonicalUrl = $canonical ?? url()->current();
+    $image = $image ?: 'hero_slide/bg-hero-1.webp';
+    $imageUrl = str_starts_with($image, 'http') ? $image : img_asset($image);
+@endphp
 
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -11,6 +22,30 @@
     <title>{{ $title }}</title>
     <meta name="description" content="{{ $description }}">
     <link rel="icon" href="{{ img_asset('hero_logo/HIMASIF.webp') }}" type="image/webp">
+
+    {{-- SEO: canonical + robots --}}
+    @if ($noindex)
+        <meta name="robots" content="noindex, nofollow">
+    @else
+        <link rel="canonical" href="{{ $canonicalUrl }}">
+        <meta name="robots" content="index, follow">
+    @endif
+
+    {{-- Open Graph (Facebook, WhatsApp, LinkedIn, Telegram, dll.) --}}
+    <meta property="og:site_name" content="{{ config('site.name') }}">
+    <meta property="og:locale" content="{{ config('site.og_locale', 'id_ID') }}">
+    <meta property="og:type" content="{{ $type }}">
+    <meta property="og:title" content="{{ $title }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $imageUrl }}">
+    <meta property="og:image:alt" content="{{ config('site.full_name') }}">
+
+    {{-- Twitter / X --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $title }}">
+    <meta name="twitter:description" content="{{ $description }}">
+    <meta name="twitter:image" content="{{ $imageUrl }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -36,7 +71,7 @@
     </div>
 
     <div class="page-wrapper">
-        @include('partials.header')
+        <x-layouts.header />
 
         <main class="main-section">
             {{ $slot }}
@@ -46,7 +81,7 @@
             <x-icon.arrow-up class="svg-back-to-top" />
         </button>
 
-        @include('partials.footer')
+        <x-layouts.footer />
     </div>
 </body>
 </html>

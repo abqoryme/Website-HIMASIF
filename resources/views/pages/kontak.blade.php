@@ -85,10 +85,10 @@
                         <h2 class="tk-title">Temukan Kami di Berbagai Platform</h2>
 
                         <div class="tk-channels">
-                            <a href="https://wa.me" target="_blank" rel="noopener" class="tk-card tk-channel">
+                            <a href="https://wa.me/6288309373904" target="_blank" rel="noopener" class="tk-card tk-channel">
                                 <span class="tk-channel__icon"><i class="fa-brands fa-whatsapp"></i></span>
                                 <div>
-                                    <h3>+62 8xx-xxxx-xxxx</h3>
+                                    <h3>+6288309373904</h3>
                                     <p>Respon cepat untuk pertanyaan singkat atau koordinasi langsung.</p>
                                 </div>
                                 <i class="fa-solid fa-arrow-up-right-from-square tk-channel__arrow"
@@ -142,17 +142,26 @@
                         <h2 class="tk-title">Kunjungi Kami</h2>
                         <address>
                             <strong>Universitas Ibn Khaldun Bogor</strong><br>
-                            Jl. Sholeh Iskandar, Kota Bogor, Jawa Barat
+                            Jl. Sholeh Iskandar No.Km.02, RT.01/RW.010, Kedungbadak, Tanah Sareal, Kota Bogor, Jawa Barat 16162
                         </address>
-                        <a href="https://google.com" target="_blank" rel="noopener" class="tk-btn">
+                        <a href="https://maps.app.goo.gl/bPgUAf6FkKTs2PGu6" target="_blank" rel="noopener" class="tk-btn">
                             Buka di Google Maps <i class="fa-solid fa-arrow-up-right-from-square"></i>
                         </a>
                     </div>
 
                     <div class="tk-map" data-aos="fade-left" data-aos-duration="800">
-                        <span class="tk-map__pin" aria-hidden="true"></span>
-                        <iframe title="Peta Lokasi Universitas Ibn Khaldun Bogor" data-src="https://google.com"
-                            loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    
+<iframe
+    title="Peta Lokasi Universitas Ibn Khaldun Bogor"
+    src="https://maps.google.com/maps?q=Universitas%20Ibn%20Khaldun%20Bogor&output=embed"
+    width="100%"
+    height="400"
+    style="border:0;"
+    loading="lazy"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
                     </div>
                 </div>
             </div>
@@ -163,29 +172,38 @@
             <div class="tk-glow" style="top:50%; left:20%;"></div>
             <div class="tk-container">
                 <div class="tk-card tk-idea" data-aos="zoom-in" data-aos-duration="800">
-                    <div>
+                    <div class="tk-idea__copy">
                         <span class="tk-eyebrow">Ruang Ide</span>
-                        <h2 class="tk-title">Ide Kreatifmu Berharga untuk HIMASIF!</h2>
-                        <p class="tk-desc" style="margin-bottom:24px;">
+                        <h2 class="tk-title">Ide Kreatifmu Berharga untuk <span class="tk-text-gold">HIMASIF!</span></h2>
+                        <p class="tk-desc">
                             Punya usulan kegiatan, fitur website, atau masukan untuk himpunan? Sampaikan saja,
                             kami baca dan tindak lanjuti untuk program yang bermanfaat bagi banyak mahasiswa.
                         </p>
-                        <a href="#kirim-pesan" class="tk-btn">
-                            <i class="fa-solid fa-lightbulb"></i> Kirim Ide
+
+                        <ul class="tk-idea__chips" aria-label="Contoh ide yang bisa kamu kirim">
+                            <li><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Usulan kegiatan</li>
+                            <li><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> Fitur website</li>
+                            <li><i class="fa-solid fa-handshake" aria-hidden="true"></i> Kolaborasi</li>
+                        </ul>
+
+                        <a href="#kirim-pesan" class="tk-btn tk-idea__btn">
+                            <i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Kirim Ide
                         </a>
                     </div>
 
-                    {{-- Mockup chat di HP (sesuai class di tentang-kami.css) --}}
-                    <div class="tk-phone" aria-hidden="true">
-                        <div class="tk-phone__head">
-                            <img src="{{ img_asset('hero_logo/HIMASIF.webp') }}" alt="">
-                            <span>HIMASIF · Ruang Ide</span>
-                        </div>
-                        <div class="tk-phone__chat">
-                            <div class="tk-msg">Halo! Ada ide untuk HIMASIF?</div>
-                            <div class="tk-msg tk-msg--me">Bikin workshop UI/UX dong, kak!</div>
-                            <div class="tk-msg">Ide bagus, kami catat ya! 🚀</div>
-                            <div class="tk-msg tk-msg--typing"><i></i><i></i><i></i></div>
+                    {{-- Mockup chat di HP --}}
+                    <div class="tk-idea__visual">
+                        <div class="tk-phone" aria-hidden="true">
+                            <div class="tk-phone__head">
+                                <img src="{{ img_asset('hero_logo/HIMASIF.webp') }}" alt="">
+                                <span>HIMASIF · Ruang Ide</span>
+                            </div>
+                            <div class="tk-phone__chat">
+                                <div class="tk-msg">Halo! Ada ide untuk HIMASIF?</div>
+                                <div class="tk-msg tk-msg--me">Bikin workshop UI/UX dong, kak!</div>
+                                <div class="tk-msg">Ide bagus, kami catat ya! 🚀</div>
+                                <div class="tk-msg tk-msg--typing"><i></i><i></i><i></i></div>
+                            </div>
                         </div>
                     </div>
                 </div>

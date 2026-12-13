@@ -1,6 +1,6 @@
 const HIMASIF_KONTAK = {
     email: 'himasifuikabogor@gmail.com',
-    whatsapp: '6280000000000', // Nomor WhatsApp resmi HIMASIF (sesuaikan jika sudah ada nomor baru)
+    whatsapp: '6288309373904',
     kirimLewat: 'whatsapp',
 };
 
@@ -86,7 +86,7 @@ function contactForm() {
         nama: (v) => v.trim().length >= 3 || 'Nama minimal 3 huruf.',
         email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Format email belum benar.',
         telepon: (v) => v.trim() === '' || /^[0-9+\-\s]{9,16}$/.test(v.trim()) || 'Nomor telepon 9–16 digit.',
-        pesan: (v) => v.trim().length >= 10 || 'Pesan minimal 10 karakter.',
+        pesan: (v) => v.trim().length >= 5 || 'Pesan minimal 5 karakter.',
     };
 
     function check(input) {
@@ -143,7 +143,7 @@ function contactForm() {
             if (HIMASIF_KONTAK.kirimLewat === 'email') {
                 url = `mailto:${HIMASIF_KONTAK.email}?subject=${encodeURIComponent('Pesan dari Website HIMASIF')}&body=${encodeURIComponent(text)}`;
             } else {
-                url = `https://wa.me{HIMASIF_KONTAK.whatsapp}?text=${encodeURIComponent(text)}`;
+                url = `https://wa.me/${HIMASIF_KONTAK.whatsapp}?text=${encodeURIComponent(text)}`;
             }
             window.open(url, '_blank', 'noopener');
             toast('Pesan disiapkan. Lanjutkan kirim di aplikasi yang terbuka.');

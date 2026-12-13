@@ -1,3 +1,5 @@
+@props(['mobile' => false])
+
 {{-- Daftar menu dari config('site.menu'). $mobile = true menambahkan tombol buka/tutup submenu. --}}
 @foreach (['left' => 'pull-left', 'right' => 'pull-right'] as $side => $float)
     <ul class="navigation {{ $float }}">

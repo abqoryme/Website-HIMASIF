@@ -1,0 +1,283 @@
+/* =========================================================
+   HALAMAN KONTAK  (diimpor oleh resources/js/kontak.js)
+   Butuh komponen bersama di base.css (dimuat lewat app.css).
+   ========================================================= */
+
+.tk-hero--contact { text-align: center; }
+.tk-hero--contact .tk-title { font-size: 34px; }
+.tk-bubbles { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.tk-bubble {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--tk-card-navy);
+    border: 1px solid var(--tk-border-soft);
+    color: var(--tk-gold);
+    font-size: 20px;
+    animation: tkBob 5s ease-in-out infinite;
+    opacity: 0.85;
+}
+.tk-bubble:nth-child(1) { top: 22%; left: 6%; }
+.tk-bubble:nth-child(2) { top: 18%; right: 8%; animation-delay: -1.5s; border-radius: 16px 16px 4px 16px; }
+.tk-bubble:nth-child(3) { bottom: 14%; left: 14%; animation-delay: -3s; }
+.tk-bubble:nth-child(4) { bottom: 20%; right: 12%; animation-delay: -2s; border-radius: 16px 16px 4px 16px; }
+.tk-contact-grid { display: grid; gap: 32px; align-items: start; }
+.tk-form { padding: 28px 20px; }
+.tk-form__title { font-family: var(--tk-font-head); font-size: 20px; font-weight: 600; margin: 0 0 6px; color: var(--tk-cream); }
+.tk-form__sub { font-size: 12px; opacity: 0.75; margin: 0 0 24px; }
+.tk-field { position: relative; margin-bottom: 18px; }
+.tk-field__icon {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    color: var(--tk-gold);
+    font-size: 15px;
+    width: 16px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+.tk-field input, .tk-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 16px 8px 46px;
+    border-radius: var(--tk-radius);
+    border: 1px solid var(--tk-border-soft);
+    background: rgba(1, 8, 45, 0.55);
+    color: var(--tk-cream);
+    font-family: var(--tk-font-body);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s, background-color 0.3s;
+    resize: vertical;
+}
+.tk-field textarea { min-height: 130px; }
+.tk-field label {
+    position: absolute;
+    left: 46px;
+    top: 15px;
+    font-size: 14px;
+    color: var(--tk-muted);
+    pointer-events: none;
+    transition: all 0.25s var(--tk-ease-out);
+}
+.tk-field input:focus, .tk-field textarea:focus {
+    border-color: var(--tk-gold);
+    background: rgba(4, 29, 86, 0.5);
+    box-shadow: 0 0 0 4px rgba(214, 194, 106, 0.12);
+}
+.tk-field input:focus ~ .tk-field__icon, .tk-field textarea:focus ~ .tk-field__icon { transform: scale(1.2); }
+.tk-field input:focus + label, .tk-field input:not(:placeholder-shown) + label, .tk-field textarea:focus + label, .tk-field textarea:not(:placeholder-shown) + label {
+    top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--tk-gold);
+}
+.tk-field__error {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    font-size: 11px;
+    color: #ff8a8a;
+    transition: max-height 0.3s, margin 0.3s;
+}
+.tk-field.is-invalid input, .tk-field.is-invalid textarea { border-color: #ff8a8a; animation: tkShake 0.4s; }
+.tk-field.is-invalid .tk-field__error { max-height: 30px; margin-top: 6px; }
+.tk-field__count { position: absolute; right: 14px; bottom: 10px; font-size: 10px; color: var(--tk-muted); }
+.tk-send { width: 100%; padding-block: 13px; }
+.tk-send .fa-paper-plane { transition: transform 0.6s var(--tk-ease-out), opacity 0.4s; }
+.tk-send.is-flying .fa-paper-plane { transform: translate(140px, -60px) rotate(20deg); opacity: 0; }
+.tk-send:hover .fa-paper-plane { transform: rotate(-20deg); }
+.tk-honey { position: absolute; left: -9999px; }
+.tk-channels { display: grid; gap: 14px; }
+.tk-channel {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 18px;
+    color: inherit;
+    text-decoration: none;
+    transform-style: preserve-3d;
+}
+.tk-channel__icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-size: 20px;
+    color: #000;
+    background: var(--tk-gold);
+    transition: transform 0.5s var(--tk-ease-out);
+}
+.tk-channel:hover .tk-channel__icon { transform: rotate(-10deg) scale(1.1); }
+.tk-channel h3 { margin: 0 0 4px; font-family: var(--tk-font-head); font-size: 15px; font-weight: 600; color: var(--tk-cream); word-break: break-word; }
+.tk-channel p { margin: 0; font-size: 12px; line-height: 1.6; opacity: 0.8; }
+.tk-channel__arrow { margin-left: auto; color: var(--tk-gold); transition: transform 0.4s; }
+.tk-channel:hover .tk-channel__arrow { transform: translate(3px, -3px); }
+.tk-location { display: grid; gap: 20px; }
+.tk-location__info { padding: 24px 20px; }
+.tk-location__info address { font-style: normal; font-size: 14px; line-height: 1.7; margin: 12px 0 20px; }
+.tk-map {
+    position: relative;
+    min-height: 320px;
+    border-radius: var(--tk-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--tk-border);
+}
+.tk-map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(0.3) contrast(1.05); }
+
+.tk-phone {
+    position: relative;
+    width: 100%;
+    max-width: 200px;
+    height: 340px;
+    margin-inline: auto;
+    border-radius: 36px;
+    border: 8px solid #10183f;
+    background: linear-gradient(180deg, #041D56, #01082D);
+    box-shadow: 0 0 0 1px var(--tk-border-soft), 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 80px rgba(31, 127, 120, 0.3);
+    overflow: hidden;
+    animation: tkBob 6s ease-in-out infinite;
+}
+.tk-phone::before { /* notch */
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    width: 70px;
+    height: 18px;
+    margin-left: -35px;
+    border-radius: 9999px;
+    background: #10183f;
+    z-index: 2;
+}
+.tk-phone__head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 36px 14px 12px;
+    border-bottom: 1px solid var(--tk-border-soft);
+    font-size: 11px;
+    font-family: var(--tk-font-head);
+    font-weight: 600;
+}
+.tk-phone__head img { width: 26px; height: 26px; border-radius: 50%; }
+.tk-phone__chat { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+.tk-msg {
+    max-width: 78%;
+    padding: 8px 12px;
+    font-size: 10.5px;
+    line-height: 1.5;
+    border-radius: 14px 14px 14px 4px;
+    background: rgba(255, 255, 255, 0.08);
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+}
+.tk-msg--me { align-self: flex-end; background: var(--tk-gold); color: #000; border-radius: 14px 14px 4px 14px; }
+.tk-msg--typing { display: inline-flex; gap: 4px; padding: 10px 12px; }
+.tk-msg--typing i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tk-cream);
+    animation: tkTyping 1.2s ease-in-out infinite;
+}
+.tk-msg--typing i:nth-child(2) { animation-delay: 0.15s; }
+.tk-msg--typing i:nth-child(3) { animation-delay: 0.3s; }
+.tk-phone.is-playing .tk-msg { animation: tkMsgIn 0.5s var(--tk-ease-out) forwards; }
+.tk-phone.is-playing .tk-msg:nth-child(1) { animation-delay: 0.3s; }
+.tk-phone.is-playing .tk-msg:nth-child(2) { animation-delay: 1.3s; }
+.tk-phone.is-playing .tk-msg:nth-child(3) { animation-delay: 2.3s; }
+.tk-phone.is-playing .tk-msg:nth-child(4) { animation-delay: 3.3s; }
+
+/* ---------- Ruang Ide ---------- */
+.tk-idea {
+    display: grid;
+    gap: 36px;
+    align-items: center;
+    padding: 32px 24px 36px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(214, 194, 106, 0.14), transparent 55%),
+        radial-gradient(circle at 0% 100%, rgba(31, 127, 120, 0.22), transparent 55%),
+        var(--tk-card);
+}
+.tk-idea > * { min-width: 0; }
+.tk-idea__copy .tk-title { font-size: 26px; }
+.tk-idea__copy .tk-desc { margin-bottom: 20px; }
+.tk-idea__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+}
+.tk-idea__chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--tk-border-soft);
+    border-radius: 9999px;
+    background: rgba(1, 8, 45, 0.45);
+    color: var(--tk-cream);
+    font-size: 12px;
+}
+.tk-idea__chips i { color: var(--tk-gold); font-size: 12px; }
+.tk-idea__btn { width: 100%; }
+.tk-idea__btn:hover i { transform: scale(1.2) rotate(-8deg); }
+.tk-idea__visual {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 8px 0;
+}
+.tk-idea__visual::before { /* cahaya lembut di belakang phone */
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(214, 194, 106, 0.22), transparent 65%);
+    filter: blur(8px);
+}
+.tk-idea__visual .tk-phone { position: relative; z-index: 1; }
+
+/* ---------- Animasi ---------- */
+@keyframes tkShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+@keyframes tkTyping {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes tkMsgIn { to { opacity: 1; transform: none; } }
+
+/* ---------- Responsif ---------- */
+@media (min-width: 768px) {
+    .tk-hero--contact .tk-title { font-size: 52px; }
+    .tk-contact-grid { grid-template-columns: 1.2fr 1fr; }
+    .tk-form { padding: 36px 32px; }
+    .tk-location { grid-template-columns: 1fr 1.6fr; }
+    .tk-idea { grid-template-columns: 1.3fr 1fr; gap: 48px; padding: 56px 48px; }
+    .tk-idea__copy .tk-title { font-size: 32px; }
+    .tk-idea__btn { width: auto; }
+    .tk-phone { max-width: 220px; height: 380px; }
+    .tk-bubble { width: 64px; height: 64px; font-size: 24px; }
+}
+
+@media (max-width: 767px) {
+    .tk-bubble:nth-child(3), .tk-bubble:nth-child(4) { display: none; }
+    .tk-hero--contact .tk-bubble { width: 40px; height: 40px; font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-msg { opacity: 1; transform: none; }
+}

@@ -13,7 +13,7 @@
 
         <div class="menu-outer">
             <div class="navbar-collapse">
-                @include('partials.nav-lists', ['mobile' => true])
+                <x-layouts.nav-lists :mobile="true" />
             </div>
         </div>
 

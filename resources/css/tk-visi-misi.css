@@ -1,0 +1,149 @@
+/* =========================================================
+   HALAMAN VISI & MISI  (diimpor oleh resources/js/visi-misi.js)
+   Butuh komponen bersama di base.css (dimuat lewat app.css).
+   ========================================================= */
+
+.tk-hero--image {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+.tk-hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+.tk-hero__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.15);
+    animation: tkKenBurns 18s ease-in-out infinite alternate;
+}
+.tk-hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at center, rgba(1, 8, 45, 0.55), rgba(1, 8, 45, 0.92) 70%),
+        linear-gradient(to bottom, rgba(1, 8, 45, 0.4), var(--tk-bg));
+}
+.tk-hero--image .tk-title { font-size: 40px; letter-spacing: 2px; }
+.tk-hero--image .tk-hero__sub {
+    font-family: var(--tk-font-head);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: var(--tk-gold);
+    margin: 0 0 16px;
+}
+.tk-intro {
+    display: grid;
+    gap: 24px;
+    align-items: center;
+}
+.tk-intro__media {
+    position: relative;
+    border-radius: 44px 16px 16px 16px; /* bentuk .kahim-card */
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+}
+.tk-intro__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--tk-ease-out); }
+.tk-intro__media:hover img { transform: scale(1.06); }
+.tk-visi {
+    position: relative;
+    padding: 48px 24px;
+    text-align: center;
+    border-color: var(--tk-border);
+    overflow: hidden;
+}
+.tk-visi__badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 9999px;
+    background: var(--tk-gold);
+    color: #000;
+    font-family: var(--tk-font-head);
+    font-weight: 700;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+.tk-visi__text {
+    font-family: var(--tk-font-head);
+    font-size: 17px;
+    line-height: 1.8;
+    font-weight: 500;
+    max-width: 820px;
+    margin: 0 auto;
+}
+.tk-reveal-word {
+    display: inline-block;
+    opacity: 0.12;
+    transform: translateY(6px);
+    transition: opacity 0.5s, transform 0.5s, color 0.5s;
+}
+.tk-reveal-word.is-on { opacity: 1; transform: none; }
+.tk-reveal-word.is-key { color: var(--tk-gold); }
+.tk-visi__corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--tk-gold);
+    opacity: 0.7;
+}
+.tk-visi__corner--tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; }
+.tk-visi__corner--br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; }
+/* Layout panel samping Visi & Misi */
+.tk-page.tk-vm { --tk-gold: #FEDC51; }
+.tk-visi.tk-split {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    padding: 0;
+    text-align: left;
+    border-radius: 4px 48px 4px 4px;
+}
+.tk-split + .tk-split { margin-top: 48px; }
+.tk-split__label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--tk-gold);
+}
+.tk-split .tk-visi__badge { margin: 0; padding: 0; background: none; color: #07103A; font-size: 40px; }
+.tk-split .tk-visi__text { align-self: center; margin: 0; padding: 48px; }
+.tk-split .tk-visi__corner--tl { border-color: #07103A; }
+/* Pita nilai tetap berjalan walau animasi sistem dimatikan */
+.tk-page.tk-vm .tk-marquee__track {
+    animation-name: tkMarquee !important;
+    animation-duration: 28s !important;
+    animation-timing-function: linear !important;
+    animation-iteration-count: infinite !important;
+}
+
+/* ---------- Animasi ---------- */
+@keyframes tkKenBurns {
+    from { transform: scale(1.15) translate(0, 0); }
+    to { transform: scale(1.3) translate(-3%, -2%); }
+}
+
+/* ---------- Responsif ---------- */
+@media (min-width: 768px) {
+    .tk-hero--image .tk-title { font-size: 64px; }
+    .tk-intro { grid-template-columns: 1fr 1fr; gap: 56px; }
+    .tk-visi { padding: 72px 64px; }
+    .tk-visi__text { font-size: 22px; }
+}
+
+@media (max-width: 767px) {
+    .tk-visi.tk-split { grid-template-columns: 1fr; }
+    .tk-split .tk-visi__text { padding: 32px 24px 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tk-reveal-word { opacity: 1; transform: none; }
+}
+

@@ -1,0 +1,251 @@
+/* =========================================================
+   HALAMAN LOGO  (diimpor oleh resources/js/logo.js)
+   Butuh komponen bersama di base.css (dimuat lewat app.css).
+   ========================================================= */
+
+.tk-logo-frame {
+    position: relative;
+    width: min(78vw, 400px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+.tk-logo-frame__ring {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--tk-gold), transparent 25%, var(--tk-blue) 50%, transparent 75%, var(--tk-gold));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+    animation: tkSpin 10s linear infinite;
+}
+.tk-logo-frame__dash {
+    position: absolute;
+    inset: -34px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--tk-border-soft);
+    animation: tkSpin 40s linear infinite reverse;
+}
+.tk-logo-frame__orbit {
+    position: absolute;
+    inset: -34px;
+    animation: tkSpin 14s linear infinite;
+}
+.tk-logo-frame__orbit::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    border-radius: 50%;
+    background: var(--tk-gold);
+    box-shadow: 0 0 14px 4px rgba(214, 194, 106, 0.6);
+}
+.tk-logo-frame__img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 60px rgba(37, 99, 235, 0.35), 0 0 120px rgba(31, 127, 120, 0.25);
+    animation: tkBob 5s ease-in-out infinite;
+}
+/* Penjelajah logo: logo + hotspot + panel */
+.tk-explorer {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+}
+.tk-explorer > * { min-width: 0; } /* wajib: mencegah slider melebar tak terbatas di dalam grid */
+.tk-explorer__stage {
+    position: relative;
+    width: min(86vw, 440px);
+    aspect-ratio: 1;
+    margin-inline: auto;
+}
+.tk-explorer__stage img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    transition: filter 0.5s;
+}
+.tk-explorer__stage.has-focus img { filter: brightness(0.55) saturate(0.8); }
+.tk-explorer__lens { /* lingkaran sorot di atas logo */
+    position: absolute;
+    width: 30%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid var(--tk-gold);
+    background-image: var(--tk-logo-src);
+    background-repeat: no-repeat;
+    background-size: 450%; /* samakan dengan LENS_ZOOM di JS */
+    box-shadow: 0 0 0 6px rgba(214, 194, 106, 0.15), 0 10px 40px rgba(0, 0, 0, 0.5);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.5s var(--tk-ease-out), left 0.6s var(--tk-ease), top 0.6s var(--tk-ease), background-position 0.6s var(--tk-ease);
+    pointer-events: none;
+    z-index: 4;
+}
+.tk-explorer__stage.has-focus .tk-explorer__lens { transform: translate(-50%, -50%) scale(1); }
+.tk-hotspot {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: var(--tk-gold);
+    color: #000;
+    font: 700 11px/26px var(--tk-font-head);
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.3s var(--tk-ease-out), background-color 0.3s;
+}
+.tk-hotspot::before, .tk-hotspot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--tk-gold);
+    z-index: -1;
+    animation: tkPulse 2s cubic-bezier(0.25, 0, 0, 1) infinite;
+}
+.tk-hotspot::after { animation-delay: 0.6s; }
+.tk-hotspot:hover, .tk-hotspot.is-active { transform: scale(1.2); background: #fff; }
+.tk-hotspot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.tk-meaning-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 8px 4px 32px;
+    touch-action: pan-y;
+    cursor: grab;
+}
+.tk-meaning-viewport.is-dragging { cursor: grabbing; }
+.tk-meaning-track {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.6s var(--tk-ease);
+    will-change: transform;
+}
+.tk-meaning-viewport.is-dragging .tk-meaning-track { transition: none; }
+.tk-meaning-card {
+    height: auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    cursor: pointer;
+    opacity: 0.55;
+    flex: 0 0 85%; /* lebar kartu: HP 85%, lihat media query untuk layar besar */
+    user-select: none;
+    scale: 0.94;
+    transition: opacity 0.5s, scale 0.5s var(--tk-ease-out), border-color 0.4s;
+}
+.tk-meaning-card.is-active { opacity: 1; scale: 1; border-color: var(--tk-border); }
+.tk-meaning-card__crop {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 2px solid var(--tk-gold);
+    background-image: var(--tk-logo-src);
+    background-size: 400%; /* samakan dengan CARD_ZOOM di JS */
+    background-repeat: no-repeat;
+    flex-shrink: 0;
+    transition: transform 0.8s var(--tk-ease-out);
+}
+.tk-meaning-card:hover .tk-meaning-card__crop { transform: rotate(-8deg) scale(1.06); }
+.tk-meaning-card__num {
+    font-family: var(--tk-font-head);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--tk-gold);
+}
+.tk-meaning-card h3 {
+    margin: 0;
+    font-family: var(--tk-font-head);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--tk-cream);
+}
+.tk-meaning-card p { margin: 0; font-size: 13px; line-height: 1.7; opacity: 0.85; }
+.tk-slider-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 8px;
+}
+.tk-slider-counter {
+    min-width: 56px;
+    text-align: center;
+    font-family: var(--tk-font-head);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--tk-muted);
+}
+.tk-slider-counter b { color: var(--tk-gold); }
+/* Palet warna */
+.tk-palette {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.tk-swatch {
+    padding: 0;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    font: inherit;
+}
+.tk-swatch:hover { transform: translateY(-6px); }
+.tk-swatch__color {
+    height: 110px;
+    position: relative;
+    overflow: hidden;
+}
+.tk-swatch__color::after { /* gelombang saat diklik */
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+}
+.tk-swatch.is-copied .tk-swatch__color::after { animation: tkRipple 0.7s ease-out; }
+.tk-swatch__body { padding: 14px 16px 18px; }
+.tk-swatch__body h3 { margin: 0 0 2px; font-family: var(--tk-font-head); font-size: 15px; font-weight: 600; color: var(--tk-cream); }
+.tk-swatch__hex { font-size: 11px; letter-spacing: 1px; color: var(--tk-gold); }
+.tk-swatch__body p { margin: 8px 0 0; font-size: 12px; line-height: 1.6; opacity: 0.8; }
+
+/* ---------- Animasi ---------- */
+@keyframes tkSpin { to { transform: rotate(360deg); } }
+@keyframes tkRipple {
+    0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(40); opacity: 0; }
+}
+
+/* ---------- Responsif ---------- */
+@media (min-width: 600px) {
+    .tk-meaning-card { flex-basis: 62%; }
+}
+
+@media (min-width: 768px) {
+    .tk-palette { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (min-width: 992px) {
+    .tk-explorer { grid-template-columns: 1fr 1.15fr; }
+    .tk-meaning-card { flex-basis: 70%; }
+}
+
+@media (min-width: 1200px) {
+    .tk-meaning-card { flex-basis: 58%; }
+}
+

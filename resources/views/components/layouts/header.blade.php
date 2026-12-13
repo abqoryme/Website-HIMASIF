@@ -15,7 +15,7 @@
 
                     <nav class="main-menu" aria-label="Navigasi utama">
                         <div class="navbar-collapse">
-                            @include('partials.nav-lists', ['mobile' => false])
+                            <x-layouts.nav-lists :mobile="false" />
                         </div>
                     </nav>
                 </div>
@@ -23,5 +23,5 @@
         </div>
     </div>
 
-    @include('partials.mobile-menu')
+    <x-layouts.mobile-menu />
 </header>

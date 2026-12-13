@@ -23,6 +23,8 @@ return [
     'full_name' => 'Himpunan Mahasiswa Sistem Informasi UIKA',
     'description' => 'Himpunan Mahasiswa Sistem Informasi UIKA (HIMASIF) adalah wadah bagi mahasiswa agar dapat berkembang dan berprestasi.',
     'period' => '2025-2026',
+    'og_image' => 'hero_slide/bg-hero-1.webp',
+    'og_locale' => 'id_ID',
     'address' => 'Jl. Sholeh Iskandar, Jawa Barat, Kota Bogor',
     'video_url' => 'https://www.youtube-nocookie.com/embed/8n_rJsYLnaM?autoplay=1&rel=0',
 
